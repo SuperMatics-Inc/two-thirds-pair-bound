@@ -1,4 +1,5 @@
 # Replay supplement for A two-thirds-power adiabatic bound for electronic pair order
+Research record: [A two-thirds-power adiabatic bound for electronic pair order](https://supermatics.io/research/two-thirds-pair-bound).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
