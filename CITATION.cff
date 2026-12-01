@@ -4,6 +4,7 @@ title: 'Replay supplement for A two-thirds-power adiabatic bound for electronic 
 authors:
   - family-names: Rens
     given-names: Davis
+    email: davisrens@gmail.com
     affiliation: SuperMatics Inc.
     orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24372242
@@ -17,10 +18,12 @@ references:
     authors:
       - family-names: Rens
         given-names: Davis
+        email: davisrens@gmail.com
         affiliation: SuperMatics Inc.
         orcid: 'https://orcid.org/0000-0001-5839-5197'
     year: 2026
     doi: 10.5281/zenodo.24372238
+    notes: 'Readable manuscript PDF: 18 pages, 232373 bytes; SHA-256 750572c4fb6ac65615690f3a8ec37f5fa39a75e3192dfc72e2f2c6c9a8441cda.'
   - type: article
     status: preprint
     title: 'Suppression of electronic pair order for slow lattice phonons'
