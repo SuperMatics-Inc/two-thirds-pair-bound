@@ -23,7 +23,7 @@ references:
         orcid: 'https://orcid.org/0000-0001-5839-5197'
     year: 2026
     doi: 10.5281/zenodo.24372238
-    notes: 'Readable manuscript PDF: 18 pages, 232373 bytes; SHA-256 750572c4fb6ac65615690f3a8ec37f5fa39a75e3192dfc72e2f2c6c9a8441cda.'
+    notes: 'Revised manuscript at paper/main.pdf: 19 pages, 234830 bytes; SHA-256 bbd01e6a841f5a0135ea2349d1664217e971625a57ff211ce2151c8d1efba490.'
   - type: article
     status: preprint
     title: 'Suppression of electronic pair order for slow lattice phonons'

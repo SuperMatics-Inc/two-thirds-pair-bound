@@ -1,6 +1,6 @@
 # Readable manuscript build
 
-The source PDF is generated in the untracked `_readable/` directory so the replay repository does not add a binary manuscript release.
+The tracked manuscript is [`paper/main.pdf`](paper/main.pdf). Local builds write to the untracked `_readable/` directory without overwriting that copy.
 
 - Source: `paper/main.tex`
 - Tool: Tectonic 0.17.0
@@ -8,11 +8,12 @@ The source PDF is generated in the untracked `_readable/` directory so the repla
 - Command, from `paper/`:
 
   ```sh
+  mkdir -p ../_readable
   SOURCE_DATE_EPOCH=1795861777 D:/dev/tools/tectonic/tectonic.exe -X compile main.tex --keep-logs --outdir ../_readable
   ```
 
-- Output: `_readable/main.pdf`, 18 pages, 232,373 bytes
-- SHA-256: `750572c4fb6ac65615690f3a8ec37f5fa39a75e3192dfc72e2f2c6c9a8441cda`
+- Local output: `_readable/main.pdf`, byte-identical to `paper/main.pdf` in a clean archive rebuild
+- Pinned PDF: 19 pages, 234,830 bytes, SHA-256 `bbd01e6a841f5a0135ea2349d1664217e971625a57ff211ce2151c8d1efba490`
 - `origin/main` source build: 15 pages
 
 Every output page was rendered with PyMuPDF at 2x (1224 x 1584 pixels) and visually reviewed. The TeX log contained no undefined references or overfull boxes. Tectonic exited 0; the host printed a Fontconfig missing-configuration diagnostic, which did not prevent PDF generation.

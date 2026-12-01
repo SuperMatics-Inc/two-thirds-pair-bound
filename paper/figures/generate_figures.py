@@ -39,7 +39,7 @@ def draw_history_split() -> None:
     box(0.015, 0.36, 0.22, 0.29, "Free path law $\\gamma$",
         "periodic path $b(u)$\nindependent $b_0$ and $v(u)$", INK, "#F5F7F8")
     box(0.325, 0.62, 0.28, 0.23, "Good reference",
-        "$G$: bounded history\n$\\|v\\|_\\infty\\leq r$", BLUE, PALE_BLUE)
+        "$G$: $\\|v\\|_\\infty\\leq r$\nSSH also requires $|b_0|\\leq R$", BLUE, PALE_BLUE)
     box(0.325, 0.15, 0.28, 0.23, "Complementary tail",
         "$G^c$ under $\\gamma$\nSSH also includes $|b_0|>R$", VERMILLION, PALE_ORANGE)
     box(0.735, 0.34, 0.25, 0.33, "Exact recovered law",
@@ -96,7 +96,7 @@ def draw_threshold() -> None:
     ax.set_yscale("log")
     ax.set_xlabel("$x=\\Omega/t$", fontsize=10)
     ax.set_ylabel("$y=\\tau_*/t$", fontsize=10)
-    ax.set_title("Exact clustering threshold at $U/t=1$", fontsize=11, color=INK, pad=10)
+    ax.set_title("Pairing-temperature upper bound at $U/t=1$", fontsize=11, color=INK, pad=10)
     ax.grid(which="major", color="#D7DEE3", linewidth=0.7, linestyle=":")
     ax.tick_params(labelsize=8.5, colors=INK)
     ax.legend(frameon=False, fontsize=8.5, loc="upper left")

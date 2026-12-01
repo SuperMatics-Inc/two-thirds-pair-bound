@@ -22,8 +22,8 @@ jobs:
           (cd replay/linear5 && python -B replay.py --all-mutants)
       - name: Check prose punctuation
         run: |
-          if grep -n -E '—|---' paper/main.tex paper/refs.bib; then exit 1; fi
-          if grep -n '—' README.md CITATION.cff; then exit 1; fi
+          if grep -nE '—|–|---' paper/main.tex paper/refs.bib README.md; then exit 1; fi
+          if grep -nE '—|–' CITATION.cff; then exit 1; fi
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -42,8 +42,12 @@ jobs:
         working-directory: paper
         run: |
           set -euo pipefail
-          tectonic --keep-logs main.tex
-          if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were' main.log; then exit 1; fi
+          mkdir -p ../_readable
+          tectonic -X compile main.tex --keep-logs --outdir ../_readable
+          cd ../_readable
+          if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were|badness 10000' main.log; then exit 1; fi
+          pdftotext -enc UTF-8 main.pdf main.txt
+          if grep -nE '—|–' main.txt; then exit 1; fi
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://github.com/SuperMatics-Inc/two-thirds-pair-bound' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24372238' urls.txt
@@ -52,5 +56,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: two-thirds-pair-bound-paper
-          path: paper/main.pdf
+          path: _readable/main.pdf
           if-no-files-found: error
